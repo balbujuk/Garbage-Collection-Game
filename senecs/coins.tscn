@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://jsldh3jl8mp"]
+
+[ext_resource type="Script" uid="uid://bincgtquf5upl" path="res://script/coins.gd" id="1_7q0h8"]
+[ext_resource type="Texture2D" uid="uid://4ppx7ip7im4t" path="res://senecs/+â+ê+è+å+¦-removebg-preview.png" id="2_ofxtd"]
+[ext_resource type="AudioStream" uid="uid://db7hotlxpr48c" path="res://sprites/sounds/coin.wav" id="3_ofxtd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2inpi"]
+atlas = ExtResource("2_ofxtd")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wlod2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2inpi")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pidt5"]
+radius = 12.53
+
+[node name="coins" type="Area2D"]
+position = Vector2(6, 3)
+collision_mask = 2
+script = ExtResource("1_7q0h8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(8.40625, 7.78577)
+scale = Vector2(0.121826, 0.11934)
+sprite_frames = SubResource("SpriteFrames_wlod2")
+autoplay = "default"
+frame_progress = 0.484754
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(8, 9)
+shape = SubResource("CircleShape2D_pidt5")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(8, 9)
+stream = ExtResource("3_ofxtd")
+bus = &"music"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

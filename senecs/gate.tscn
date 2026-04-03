@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://bg3iy72glfn72"]
+
+[ext_resource type="Script" uid="uid://cuc36k8gwepb2" path="res://script/gate.gd" id="1_y8ay6"]
+[ext_resource type="Texture2D" uid="uid://bv6ad008rfdga" path="res://senecs/pngtree-trash-can-png-image_11409894-removebg-preview (1).png" id="2_y8ay6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hrliu"]
+size = Vector2(73, 81)
+
+[node name="Gate" type="Area2D" groups=["player"]]
+script = ExtResource("1_y8ay6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-88.5, 77.5)
+shape = SubResource("RectangleShape2D_hrliu")
+
+[node name="Icon" type="Sprite2D" parent="CollisionShape2D" groups=["player"]]
+position = Vector2(0.999996, -1)
+scale = Vector2(0.304688, 0.3125)
+
+[node name="Pngtree-trash-can-png-image11409894-removebg-preview(1)" type="Sprite2D" parent="CollisionShape2D"]
+position = Vector2(3.8147e-06, -1)
+scale = Vector2(0.19425, 0.235)
+texture = ExtResource("2_y8ay6")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
